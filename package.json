@@ -1,0 +1,70 @@
+{
+  "name": "dsh-sidebar-more-drawer",
+  "version": "1.0.0",
+  "description": "Put pinned DSH plugin entries into the built-in More drawer so the workspace and session list get their sidebar space back.",
+  "license": "MIT",
+  "author": "nicoting888",
+  "type": "module",
+  "icon": "./assets/icon.svg",
+  "homepage": "https://github.com/nicoting888/dsh-sidebar-more-drawer#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nicoting888/dsh-sidebar-more-drawer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nicoting888/dsh-sidebar-more-drawer/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "sidebar",
+    "drawer",
+    "more-menu",
+    "ui"
+  ],
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./assets/icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "assets/"
+  ],
+  "scripts": {
+    "test": "node --test --test-isolation=none",
+    "prepack": "node scripts/verify-package.mjs"
+  },
+  "engines": {
+    "node": ">=18",
+    "dsh": ">=0.3.0-rc.5 <0.5.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    },
+    "engines": {
+      "dsh": ">=0.3.0-rc.5 <0.5.0-0"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
